@@ -37,6 +37,12 @@
 #'                 \item{If `bleed` is `TRUE` assume 1/8 inch bleed zone size}
 #'                 \item{If `bleed` is `FALSE` assume 0 inch bleed zone size}
 #'              }
+#' @param col Color of the origami folding aids i.e. the fold lines, arrows, corner dots, and labels.
+#'            The default `"grey45"` is less likely to bleed through cheap copy paper than black
+#'            while still having enough contrast with white paper for the labels to be legible.
+#'            Use `"black"` for a classic black-and-white look.
+#'            The crop marks (which are trimmed off) and the markings in the default
+#'            `front`, `back`, and `spine` templates are always drawn in black.
 #' @return `output` pdf file name invisibly.
 #'         As a side effect creates a print-and-play card wallet pdf file.
 #' @examples
@@ -50,7 +56,8 @@
 #' # Fill `front`, `back`, and `spine`
 #' if (requireNamespace("piecepackr", quietly = TRUE) &&
 #'     getRversion() >= "4.1") {
-#' f2 <- pdf_create_wallet(front = "red", back = "blue", spine = "purple")
+#' f2 <- pdf_create_wallet(front = "red", back = "blue", spine = "purple",
+#'                         col = "black")
 #' unlink(f2)
 #' }
 #'
@@ -77,6 +84,7 @@ pdf_create_wallet <- function(
 	back = NULL,
 	spine = NULL,
 	bleed = unit(0, "in"),
+	col = "grey45",
 	paper = getOption("papersize", "letter")
 ) {
 	check_dots_empty()
@@ -96,21 +104,21 @@ pdf_create_wallet <- function(
 			bleed <- grid::convertWidth(bleed, "in", valueOnly = TRUE)
 		}
 
-		draw_wallet_spine(b = bleed, spine = spine)
+		draw_wallet_spine(b = bleed, spine = spine, col = col)
 		grid.newpage()
-		draw_wallet_cover(b = bleed, front = front, back = back)
+		draw_wallet_cover(b = bleed, front = front, back = back, col = col)
 	})
 
 	invisible(output)
 }
 
-draw_wallet_cover <- function(b = 0, front = NA, back = NA) {
+draw_wallet_cover <- function(b = 0, front = NA, back = NA, col = "grey45") {
 	vp_wallet <- viewport(width = unit(8, "in"), height = unit(10, "in"))
 	pushViewport(vp_wallet)
-	gp_dashed <- gpar(col = "black", lwd = 2, lty = "dashed")
-	gp_solid <- gpar(col = "black", lwd = 2, lty = "solid", fill = "black")
+	gp_dashed <- gpar(col = col, lwd = 2, lty = "dashed")
+	gp_solid <- gpar(col = col, lwd = 2, lty = "solid", fill = col)
 	gp_arrow <- arrow(angle = 30, length = unit(0.125, "in"), ends = "last", type = "closed")
-	gp_text <- gpar(col = "black")
+	gp_text <- gpar(col = col)
 	grid.segments(
 		x0 = unit(2.00, "in"),
 		x1 = unit(2.00, "in"),
@@ -129,7 +137,7 @@ draw_wallet_cover <- function(b = 0, front = NA, back = NA) {
 		x = unit(c(0, 4, 8), "in"),
 		y = unit(5, "in"),
 		r = unit(1, "mm"),
-		gp = gpar(col = NA, fill = "black")
+		gp = gpar(col = NA, fill = col)
 	)
 	grid.segments(
 		x0 = unit(0.125, "in"),
@@ -199,7 +207,7 @@ draw_wallet_cover <- function(b = 0, front = NA, back = NA) {
 	invisible(NULL)
 }
 
-draw_wallet_spine <- function(b = unit(0, "in"), spine = NULL) {
+draw_wallet_spine <- function(b = unit(0, "in"), spine = NULL, col = "grey45") {
 	vp_wallet <- viewport(width = unit(8, "in"), height = unit(10, "in"))
 	pushViewport(vp_wallet)
 
@@ -210,10 +218,10 @@ draw_wallet_spine <- function(b = unit(0, "in"), spine = NULL) {
 	)
 
 	# "3" folds
-	gp_dashed <- gpar(col = "black", lwd = 2, lty = "dashed")
-	gp_solid <- gpar(col = "black", lwd = 2, lty = "solid", fill = "black")
+	gp_dashed <- gpar(col = col, lwd = 2, lty = "dashed")
+	gp_solid <- gpar(col = col, lwd = 2, lty = "solid", fill = col)
 	gp_arrow <- arrow(angle = 30, length = unit(0.125, "in"), ends = "last", type = "closed")
-	gp_text <- gpar(col = "black")
+	gp_text <- gpar(col = col)
 	grid.segments(
 		x0 = unit(0.250, "in"),
 		x1 = unit(1.875, "in"),
@@ -247,7 +255,7 @@ draw_wallet_spine <- function(b = unit(0, "in"), spine = NULL) {
 		x = unit(rep(c(0, 2, 6, 8), each = 2L), "in"),
 		y = unit(c(0, 10, 2, 8, 2, 8, 0, 10), "in"),
 		r = unit(1, "mm"),
-		gp = gpar(col = NA, fill = "black")
+		gp = gpar(col = NA, fill = col)
 	)
 	grid.segments(
 		x0 = unit(0.125, "in"),

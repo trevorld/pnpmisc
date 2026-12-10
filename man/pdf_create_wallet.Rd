@@ -11,6 +11,7 @@ pdf_create_wallet(
   back = NULL,
   spine = NULL,
   bleed = unit(0, "in"),
+  col = "grey45",
   paper = getOption("papersize", "letter")
 )
 }
@@ -45,6 +46,13 @@ If \code{NULL} (default) we draw a template.}
 \item{If \code{bleed} is \code{FALSE} assume 0 inch bleed zone size}
 }}
 
+\item{col}{Color of the origami folding aids i.e. the fold lines, arrows, corner dots, and labels.
+The default \code{"grey45"} is less likely to bleed through cheap copy paper than black
+while still having enough contrast with white paper for the labels to be legible.
+Use \code{"black"} for a classic black-and-white look.
+The crop marks (which are trimmed off) and the markings in the default
+\code{front}, \code{back}, and \code{spine} templates are always drawn in black.}
+
 \item{paper}{Paper size.  Usually either "letter" or "a4" but in certain circumstances can be one of "letter", "a4", "poker", "bridge", "legal", "executive", "a5", "a3", "special".}
 }
 \value{
@@ -78,7 +86,8 @@ if (requireNamespace("piecepackr", quietly = TRUE) &&
 # Fill `front`, `back`, and `spine`
 if (requireNamespace("piecepackr", quietly = TRUE) &&
     getRversion() >= "4.1") {
-f2 <- pdf_create_wallet(front = "red", back = "blue", spine = "purple")
+f2 <- pdf_create_wallet(front = "red", back = "blue", spine = "purple",
+                        col = "black")
 unlink(f2)
 }
 
