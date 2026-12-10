@@ -38,7 +38,7 @@ New features
 
 * `pdf_create_jacket()` gains `orientation`, `width`, `height`, `depth`, and `bg` arguments.
 * `pdf_create_jacket_instructions()` gains an `orientation` argument.
-* `pdf_create_wallet()` gains a `col` argument to set the color of the origami folding aids (fold lines, arrows, corner dots, and labels).  It defaults to `"grey45"`, which is less likely to bleed through cheap copy paper than black.  Use `col = "black"` for the previous all-black look.
+* `pdf_create_wallet()` gains an `origami_col` argument to set the color of the origami folding aids (fold lines, arrows, corner dots, and labels).  It defaults to `"grey45"`, which is less likely to bleed through cheap copy paper than black.  Use `origami_col = "black"` for the previous all-black look.
 
 * Other PDF utilities:
 
