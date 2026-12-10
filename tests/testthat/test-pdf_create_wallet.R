@@ -11,6 +11,9 @@ test_that("`pdf_create_wallet()`", {
 
 	f3 <- pdf_create_wallet(front = nullGrob(), back = nullGrob(), spine = nullGrob(), bleed = TRUE)
 	expect_equal(qpdf::pdf_length(f3), 2L)
+
+	f4 <- pdf_create_wallet(col = "black")
+	expect_equal(qpdf::pdf_length(f4), 2L)
 })
 
 test_that("`pdf_create_wallet()` restores the active graphics device", {
